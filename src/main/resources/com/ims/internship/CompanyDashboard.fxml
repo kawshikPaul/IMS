@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/20"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ims.internship.CompanyDashboardController"
+            style="
+                -fx-background-color:#1E293B;
+                -fx-font-family:'Segoe UI';
+            ">
+
+    <!-- MAIN CONTAINER -->
+    <VBox spacing="28"
+          AnchorPane.topAnchor="24"
+          AnchorPane.leftAnchor="24"
+          AnchorPane.rightAnchor="24"
+          AnchorPane.bottomAnchor="24">
+
+        <!-- HEADER -->
+        <VBox spacing="6">
+            <Label text="Company Dashboard"
+                   style="
+                       -fx-font-size:26;
+                       -fx-font-weight:800;
+                       -fx-text-fill:white;
+                   "/>
+
+            <Label fx:id="companyLabel"
+                   style="
+                       -fx-font-size:13;
+                       -fx-text-fill:#9CA3AF;
+                   "/>
+        </VBox>
+
+        <!-- DASHBOARD CARDS -->
+        <GridPane hgap="20" vgap="20">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50"/>
+                <ColumnConstraints percentWidth="50"/>
+            </columnConstraints>
+
+            <!-- CARD 1: POST INTERNSHIP -->
+            <VBox spacing="14"
+                  GridPane.columnIndex="0"
+                  style="
+                      -fx-background-color:#111827;
+                      -fx-background-radius:18;
+                      -fx-padding:24;
+                      -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.6), 24, 0, 0, 8);
+                  ">
+                <Label text="Post Internship"
+                       style="
+                           -fx-font-size:18;
+                           -fx-font-weight:700;
+                           -fx-text-fill:white;
+                       "/>
+
+                <Label text="Create a new internship opportunity"
+                       wrapText="true"
+                       style="
+                           -fx-text-fill:#9CA3AF;
+                       "/>
+
+                <Button text="Post Internship"
+                        onAction="#goPost"
+                        prefHeight="42"
+                        style="
+                            -fx-background-color:#2563EB;
+                            -fx-text-fill:white;
+                            -fx-font-weight:bold;
+                            -fx-background-radius:12;
+                        "/>
+            </VBox>
+
+            <!-- CARD 2: VIEW APPLICANTS -->
+            <VBox spacing="14"
+                  GridPane.columnIndex="1"
+                  style="
+                      -fx-background-color:#111827;
+                      -fx-background-radius:18;
+                      -fx-padding:24;
+                      -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.6), 24, 0, 0, 8);
+                  ">
+                <Label text="View Applicants"
+                       style="
+                           -fx-font-size:18;
+                           -fx-font-weight:700;
+                           -fx-text-fill:white;
+                       "/>
+
+                <Label text="Review and manage applicants"
+                       wrapText="true"
+                       style="
+                           -fx-text-fill:#9CA3AF;
+                       "/>
+
+                <Button text="View Applicants"
+                        onAction="#goApplicants"
+                        prefHeight="42"
+                        style="
+                            -fx-background-color:#2563EB;
+                            -fx-text-fill:white;
+                            -fx-font-weight:bold;
+                            -fx-background-radius:12;
+                        "/>
+            </VBox>
+
+            <!-- CARD 3: LOGOUT -->
+            <VBox spacing="14"
+                  GridPane.columnIndex="0"
+                  GridPane.rowIndex="1"
+                  style="
+                      -fx-background-color:#111827;
+                      -fx-background-radius:18;
+                      -fx-padding:24;
+                      -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.6), 24, 0, 0, 8);
+                  ">
+                <Label text="Logout"
+                       style="
+                           -fx-font-size:18;
+                           -fx-font-weight:700;
+                           -fx-text-fill:white;
+                       "/>
+
+                <Label text="Exit from company account"
+                       wrapText="true"
+                       style="
+                           -fx-text-fill:#9CA3AF;
+                       "/>
+
+                <Button text="Logout"
+                        onAction="#handleLogout"
+                        prefHeight="42"
+                        style="
+                            -fx-background-color:#DC2626;
+                            -fx-text-fill:white;
+                            -fx-font-weight:bold;
+                            -fx-background-radius:12;
+                        "/>
+            </VBox>
+
+        </GridPane>
+
+    </VBox>
+
+</AnchorPane>

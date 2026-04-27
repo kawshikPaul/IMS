@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ims.internship.LoginController"
+            style="-fx-background-color:#0F172A; -fx-font-family:'Segoe UI';">
+
+    <!-- CENTER CONTAINER -->
+    <VBox alignment="CENTER"
+          AnchorPane.topAnchor="0"
+          AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0">
+
+        <!-- LOGIN CARD -->
+        <VBox spacing="20"
+              maxWidth="420"
+              style="-fx-background-color:#1E293B; -fx-background-radius:20; -fx-padding:36; -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.6), 30, 0, 0, 10);">
+
+            <!-- TITLE -->
+            <VBox spacing="6">
+                <Label text="Welcome Back!"
+                       style="-fx-font-size:28; -fx-font-weight:800; -fx-text-fill:white;"/>
+                <Label text="Sign in to continue to Internship Management System"
+                       style="-fx-font-size:13; -fx-text-fill:#94A3B8;" wrapText="true"/>
+            </VBox>
+
+            <!-- ERROR LABEL -->
+            <Label fx:id="errorLabel"
+                   style="-fx-text-fill:#EF4444; -fx-font-size:12; -fx-font-weight:600;"
+                   wrapText="true"
+                   visible="false"
+                   managed="false"/>
+
+            <!-- INPUT FIELDS -->
+            <VBox spacing="16">
+
+                <ComboBox fx:id="roleBox"
+                          promptText="Select Role"
+                          prefHeight="45"
+                          style="-fx-background-color:#334155; -fx-text-fill:white; -fx-prompt-text-fill:#94A3B8; -fx-background-radius:10; -fx-border-radius:10; -fx-padding:0 10;"/>
+
+                <TextField fx:id="emailField"
+                           promptText="Email Address"
+                           prefHeight="45"
+                           style="-fx-background-color:#334155; -fx-text-fill:white; -fx-prompt-text-fill:#94A3B8; -fx-background-radius:10; -fx-border-radius:10; -fx-padding:0 15;"/>
+
+                <PasswordField fx:id="passwordField"
+                               promptText="Password"
+                               prefHeight="45"
+                               style="-fx-background-color:#334155; -fx-text-fill:white; -fx-prompt-text-fill:#94A3B8; -fx-background-radius:10; -fx-border-radius:10; -fx-padding:0 15;"/>
+
+            </VBox>
+
+            <!-- OPTIONS -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <CheckBox text="Remember Me"
+                          style="-fx-text-fill:#94A3B8;"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button text="Forgot Password?"
+                        onAction="#goForgot"
+                        style="-fx-background-color:transparent; -fx-text-fill:#3B82F6; -fx-font-weight:600; -fx-cursor:hand;"/>
+            </HBox>
+
+            <!-- LOGIN BUTTON -->
+            <Button text="Sign In"
+                    onAction="#handleLogin"
+                    prefHeight="48"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-size: 15; -fx-font-weight: 700; -fx-background-radius: 12; -fx-cursor: hand;"/>
+
+            <!-- CREATE ACCOUNT -->
+            <VBox spacing="8" alignment="CENTER">
+                <Label text="Don't have an account?"
+                       style="-fx-text-fill:#94A3B8; -fx-font-size:13;"/>
+                <Button text="Create New Account"
+                        onAction="#goCreate"
+                        prefHeight="44"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: transparent; -fx-border-color: #3B82F6; -fx-border-width: 2; -fx-border-radius: 12; -fx-text-fill: #3B82F6; -fx-font-weight: 700; -fx-background-radius: 12; -fx-cursor: hand;"/>
+            </VBox>
+
+            <!-- DEMO CREDENTIALS -->
+            <VBox spacing="5"
+                  style="-fx-background-color: #2D3748; -fx-padding: 15; -fx-background-radius: 12;">
+                <Label text="🔑 Demo Credentials"
+                       style="-fx-text-fill: white; -fx-font-size: 13; -fx-font-weight: 600;"/>
+                <Label text="Admin: admin@admin.com / admin123"
+                       style="-fx-text-fill: #94A3B8; -fx-font-size: 11;"/>
+                <Label text="Student: Use your created account"
+                       style="-fx-text-fill: #94A3B8; -fx-font-size: 11;"/>
+                <Label text="Company: Use your created account"
+                       style="-fx-text-fill: #94A3B8; -fx-font-size: 11;"/>
+            </VBox>
+        </VBox>
+    </VBox>
+</AnchorPane>

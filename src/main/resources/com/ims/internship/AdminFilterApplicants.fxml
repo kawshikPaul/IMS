@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ims.internship.AdminFilterApplicantsController"
+            prefHeight="700.0" prefWidth="1000.0"
+            style="-fx-background-color: #1E293B;">
+
+    <children>
+        <VBox spacing="20" AnchorPane.bottomAnchor="20" AnchorPane.leftAnchor="20"
+              AnchorPane.rightAnchor="20" AnchorPane.topAnchor="20">
+            <children>
+                <!-- Header -->
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <children>
+                        <Label text="Application Approval Panel"
+                               style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="pendingCountLabel" text="Pending: 0"
+                               style="-fx-text-fill: #F59E0B; -fx-font-weight: bold;"/>
+                        <Button onAction="#goBack" text="Back"
+                                style="-fx-background-color: transparent; -fx-text-fill: #60A5FA;"/>
+                    </children>
+                </HBox>
+
+                <!-- Filter Section -->
+                <VBox spacing="15" style="-fx-background-color: #111827; -fx-padding: 20; -fx-background-radius: 10;">
+                    <children>
+                        <Label text="Search and Filter Applications"
+                               style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+                        <HBox spacing="10">
+                            <children>
+                                <ComboBox fx:id="internshipBox" promptText="Select Internship"
+                                          prefWidth="200" prefHeight="40"
+                                          style="-fx-background-color: #1F2937; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                                <TextField fx:id="keywordField" promptText="Search by skills, university, subject..."
+                                           HBox.hgrow="ALWAYS" prefHeight="40"
+                                           style="-fx-background-color: #1F2937; -fx-text-fill: white; -fx-prompt-text-fill: #94A3B8; -fx-background-radius: 5; -fx-padding: 0 10;"/>
+                                <ComboBox fx:id="statusFilter" promptText="Filter Status"
+                                          prefWidth="150" prefHeight="40"
+                                          style="-fx-background-color: #1F2937; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- Applicants List -->
+                <VBox spacing="15" VBox.vgrow="ALWAYS"
+                      style="-fx-background-color: #111827; -fx-padding: 20; -fx-background-radius: 10;">
+                    <children>
+                        <Label text="Applications List"
+                               style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <ListView fx:id="applicantList" VBox.vgrow="ALWAYS" prefHeight="400"
+                                  style="-fx-background-color: #1F2937; -fx-control-inner-background: #1F2937; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                    </children>
+                </VBox>
+
+                <!-- Action Buttons -->
+                <HBox spacing="10" alignment="CENTER">
+                    <children>
+                        <Button fx:id="approveBtn" text="APPROVE" onAction="#approve"
+                                prefWidth="200" prefHeight="45"
+                                style="-fx-background-color: #16A34A; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14; -fx-background-radius: 5;"/>
+                        <Button fx:id="rejectBtn" text="REJECT" onAction="#reject"
+                                prefWidth="200" prefHeight="45"
+                                style="-fx-background-color: #DC2626; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14; -fx-background-radius: 5;"/>
+                    </children>
+                </HBox>
+
+                <!-- Status Guide -->
+                <HBox spacing="20" alignment="CENTER">
+                    <children>
+                        <Label text="🟡 PENDING" style="-fx-text-fill: #F59E0B; -fx-font-weight: bold;"/>
+                        <Label text="🟢 APPROVED" style="-fx-text-fill: #10B981; -fx-font-weight: bold;"/>
+                        <Label text="🔴 REJECTED" style="-fx-text-fill: #EF4444; -fx-font-weight: bold;"/>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

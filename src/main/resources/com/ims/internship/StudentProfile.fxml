@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ims.internship.StudentProfileController"
+            style="
+                -fx-background-color:#1E293B;
+                -fx-font-family:'Segoe UI';
+            ">
+
+    <ScrollPane fitToWidth="true"
+                AnchorPane.topAnchor="0"
+                AnchorPane.bottomAnchor="0"
+                AnchorPane.leftAnchor="0"
+                AnchorPane.rightAnchor="0"
+                style="
+                    -fx-background:#1E293B;
+                    -fx-border-color:transparent;
+                ">
+
+        <VBox spacing="22">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+
+            <!-- HEADER -->
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Student Profile"
+                       style="
+                           -fx-font-size:26;
+                           -fx-font-weight:800;
+                           -fx-text-fill:white;
+                       "/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="Back"
+                        onAction="#goBack"
+                        prefHeight="36"
+                        style="
+                            -fx-background-color:transparent;
+                            -fx-text-fill:#60A5FA;
+                            -fx-font-weight:bold;
+                        "/>
+            </HBox>
+
+            <!-- ACCOUNT INFO -->
+            <VBox spacing="12"
+                  style="
+                      -fx-background-color:#111827;
+                      -fx-padding:20;
+                      -fx-background-radius:18;
+                      -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.6), 24, 0, 0, 8);
+                  ">
+
+                <Label text="Account Information"
+                       style="
+                           -fx-font-size:16;
+                           -fx-font-weight:700;
+                           -fx-text-fill:white;
+                       "/>
+
+                <TextField fx:id="nameField"
+                           promptText="Full Name"
+                           editable="false"
+                           prefHeight="40"
+                           style="
+                               -fx-background-color:#1F2937;
+                               -fx-text-fill:#9CA3AF;
+                               -fx-prompt-text-fill:#6B7280;
+                               -fx-background-radius:10;
+                               -fx-border-radius:10;
+                               -fx-border-color:#374151;
+                               -fx-padding:0 14 0 14;
+                           "/>
+
+                <TextField fx:id="emailField"
+                           promptText="Email"
+                           editable="false"
+                           prefHeight="40"
+                           style="
+                               -fx-background-color:#1F2937;
+                               -fx-text-fill:#9CA3AF;
+                               -fx-prompt-text-fill:#6B7280;
+                               -fx-background-radius:10;
+                               -fx-border-radius:10;
+                               -fx-border-color:#374151;
+                               -fx-padding:0 14 0 14;
+                           "/>
+
+                <TextField fx:id="phoneField"
+                           promptText="Phone"
+                           editable="false"
+                           prefHeight="40"
+                           style="
+                               -fx-background-color:#1F2937;
+                               -fx-text-fill:#9CA3AF;
+                               -fx-prompt-text-fill:#6B7280;
+                               -fx-background-radius:10;
+                               -fx-border-radius:10;
+                               -fx-border-color:#374151;
+                               -fx-padding:0 14 0 14;
+                           "/>
+            </VBox>
+
+            <!-- ACADEMIC INFO -->
+            <VBox spacing="12"
+                  style="
+                      -fx-background-color:#111827;
+                      -fx-padding:20;
+                      -fx-background-radius:18;
+                      -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.6), 24, 0, 0, 8);
+                  ">
+
+                <Label text="Academic Information"
+                       style="
+                           -fx-font-size:16;
+                           -fx-font-weight:700;
+                           -fx-text-fill:white;
+                       "/>
+
+                <TextField fx:id="universityField"
+                           promptText="University"
+                           prefHeight="40"
+                           style="
+                               -fx-background-color:#1F2937;
+                               -fx-text-fill:white;
+                               -fx-prompt-text-fill:#6B7280;
+                               -fx-background-radius:10;
+                               -fx-border-radius:10;
+                               -fx-border-color:#374151;
+                               -fx-padding:0 14 0 14;
+                           "/>
+
+                <TextField fx:id="cgpaField"
+                           promptText="CGPA"
+                           prefHeight="40"
+                           style="
+                               -fx-background-color:#1F2937;
+                               -fx-text-fill:white;
+                               -fx-prompt-text-fill:#6B7280;
+                               -fx-background-radius:10;
+                               -fx-border-radius:10;
+                               -fx-border-color:#374151;
+                               -fx-padding:0 14 0 14;
+                           "/>
+
+                <TextField fx:id="subjectField"
+                           promptText="Subject"
+                           prefHeight="40"
+                           style="
+                               -fx-background-color:#1F2937;
+                               -fx-text-fill:white;
+                               -fx-prompt-text-fill:#6B7280;
+                               -fx-background-radius:10;
+                               -fx-border-radius:10;
+                               -fx-border-color:#374151;
+                               -fx-padding:0 14 0 14;
+                           "/>
+            </VBox>
+
+            <!-- SKILLS -->
+            <VBox spacing="12"
+                  style="
+                      -fx-background-color:#111827;
+                      -fx-padding:20;
+                      -fx-background-radius:18;
+                      -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.6), 24, 0, 0, 8);
+                  ">
+
+                <Label text="Skills"
+                       style="
+                           -fx-font-size:16;
+                           -fx-font-weight:700;
+                           -fx-text-fill:white;
+                       "/>
+
+                <TextArea fx:id="skillsArea"
+                          prefRowCount="3"
+                          promptText="Java, SQL, JavaFX, Communication"
+                          style="
+                              -fx-control-inner-background:#1F2937;
+                              -fx-background-color:#1F2937;
+                              -fx-text-fill:white;
+                              -fx-prompt-text-fill:#6B7280;
+                              -fx-background-radius:10;
+                              -fx-border-radius:10;
+                              -fx-border-color:#374151;
+                              -fx-padding:10;
+                          "/>
+            </VBox>
+
+            <!-- SAVE BUTTON -->
+            <Button text="Save Profile"
+                    onAction="#handleSave"
+                    prefHeight="44"
+                    maxWidth="Infinity"
+                    style="
+                        -fx-background-color:#2563EB;
+                        -fx-text-fill:white;
+                        -fx-font-size:14;
+                        -fx-font-weight:bold;
+                        -fx-background-radius:12;
+                    "/>
+
+        </VBox>
+    </ScrollPane>
+
+</AnchorPane>

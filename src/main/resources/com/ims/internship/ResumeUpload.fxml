@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ims.internship.ResumeUploadController"
+            prefHeight="600.0" prefWidth="800.0"
+            style="-fx-background-color: #0F172A;">
+
+    <children>
+        <VBox spacing="20" AnchorPane.bottomAnchor="20" AnchorPane.leftAnchor="20"
+              AnchorPane.rightAnchor="20" AnchorPane.topAnchor="20">
+            <children>
+                <!-- Header -->
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <children>
+                        <Label text="Resume Upload"
+                               style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button onAction="#goBack" text="Back to Dashboard"
+                                style="-fx-background-color: #3B82F6; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 8 15;"/>
+                    </children>
+                </HBox>
+
+                <!-- Upload Card -->
+                <VBox spacing="20" style="-fx-background-color: #1E293B; -fx-padding: 30; -fx-background-radius: 10;">
+                    <children>
+                        <Label text="Upload Your Resume/CV"
+                               style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+                        <Label text="Supported formats: PDF, DOC, DOCX (Max 5MB)"
+                               style="-fx-text-fill: #94A3B8;"/>
+
+                        <Button fx:id="uploadButton" text="Choose File" onAction="#handleUpload"
+                                prefWidth="200" prefHeight="40"
+                                style="-fx-background-color: #3B82F6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+
+                        <ProgressBar fx:id="uploadProgress" prefWidth="400" visible="false"/>
+
+                        <Label fx:id="fileNameLabel" text="No file selected"
+                               style="-fx-text-fill: #94A3B8;"/>
+
+                        <Label fx:id="fileSizeLabel" style="-fx-text-fill: #94A3B8;"/>
+
+                        <Label fx:id="uploadStatusLabel" style="-fx-text-fill: #10B981;"/>
+                    </children>
+                </VBox>
+
+                <!-- Current Resume Info -->
+                <VBox fx:id="resumeInfoBox" spacing="15" visible="false"
+                      style="-fx-background-color: #1E293B; -fx-padding: 20; -fx-background-radius: 10;">
+                    <children>
+                        <Label text="Current Resume"
+                               style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+                        <Label fx:id="lastUpdatedLabel" style="-fx-text-fill: #94A3B8;"/>
+
+                        <HBox spacing="10">
+                            <children>
+                                <Button fx:id="viewButton" text="View Resume" onAction="#handleView"
+                                        prefWidth="120" prefHeight="35"
+                                        style="-fx-background-color: #3B82F6; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                                <Button fx:id="downloadButton" text="Download" onAction="#handleDownload"
+                                        prefWidth="120" prefHeight="35"
+                                        style="-fx-background-color: #10B981; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                                <Button fx:id="removeButton" text="Remove" onAction="#handleRemove"
+                                        prefWidth="120" prefHeight="35"
+                                        style="-fx-background-color: #EF4444; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- Guidelines -->
+                <VBox spacing="10" style="-fx-background-color: #1E293B; -fx-padding: 20; -fx-background-radius: 10;">
+                    <children>
+                        <Label text="Guidelines"
+                               style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Label text="• File should be in PDF or Word format"
+                               style="-fx-text-fill: #94A3B8;"/>
+                        <Label text="• Maximum file size: 5MB"
+                               style="-fx-text-fill: #94A3B8;"/>
+                        <Label text="• Include your latest experience and skills"
+                               style="-fx-text-fill: #94A3B8;"/>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

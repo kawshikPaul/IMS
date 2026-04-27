@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/20"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ims.internship.MyApplicationsController"
+            style="
+                -fx-background-color:#1E293B;
+                -fx-font-family:'Segoe UI';
+            ">
+
+    <!-- MAIN CONTAINER -->
+    <VBox spacing="20"
+          AnchorPane.topAnchor="24"
+          AnchorPane.leftAnchor="24"
+          AnchorPane.rightAnchor="24"
+          AnchorPane.bottomAnchor="24">
+
+        <!-- HEADER -->
+        <HBox spacing="12" alignment="CENTER_LEFT">
+
+            <Label text="My Applications"
+                   style="
+                       -fx-font-size:26;
+                       -fx-font-weight:800;
+                       -fx-text-fill:white;
+                   "/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="Back"
+                    onAction="#goBack"
+                    prefHeight="36"
+                    style="
+                        -fx-background-color:transparent;
+                        -fx-text-fill:#60A5FA;
+                        -fx-font-weight:bold;
+                    "/>
+        </HBox>
+
+        <!-- LIST CARD -->
+        <VBox spacing="12"
+              style="
+                  -fx-background-color:#111827;
+                  -fx-padding:20;
+                  -fx-background-radius:18;
+                  -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.6), 24, 0, 0, 8);
+              ">
+
+            <Label text="Submitted Applications"
+                   style="
+                       -fx-font-size:16;
+                       -fx-font-weight:700;
+                       -fx-text-fill:white;
+                   "/>
+
+            <ListView fx:id="applicationList"
+                      prefHeight="420"
+                      style="
+                          -fx-background-color:#1F2937;
+                          -fx-control-inner-background:#1F2937;
+                          -fx-text-fill:white;
+                          -fx-background-radius:10;
+                          -fx-border-radius:10;
+                          -fx-border-color:#374151;
+                      "/>
+
+        </VBox>
+
+    </VBox>
+
+</AnchorPane>

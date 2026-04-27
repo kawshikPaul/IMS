@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ims.internship.ViewApplicantsController"
+            prefHeight="700.0" prefWidth="1000.0"
+            style="-fx-background-color: #0F172A;">
+
+    <children>
+        <VBox spacing="20" AnchorPane.bottomAnchor="20" AnchorPane.leftAnchor="20"
+              AnchorPane.rightAnchor="20" AnchorPane.topAnchor="20">
+            <children>
+                <!-- Header -->
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <children>
+                        <Label text="Applicants Management"
+                               style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="totalCountLabel" text="Total: 0"
+                               style="-fx-text-fill: #94A3B8; -fx-font-size: 14;"/>
+                        <Button onAction="#handleBack" text="Back to Dashboard"
+                                style="-fx-background-color: #3B82F6; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 8 15;"/>
+                    </children>
+                </HBox>
+
+                <!-- Filters Card -->
+                <VBox spacing="15" style="-fx-background-color: #1E293B; -fx-padding: 20; -fx-background-radius: 10;">
+                    <children>
+                        <Label text="Filter Applicants"
+                               style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <children>
+                                <!-- Internship Filter -->
+                                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Select Internship:" style="-fx-text-fill: #94A3B8; -fx-font-size: 12;"/>
+                                        <ComboBox fx:id="internshipFilter" prefHeight="40" HBox.hgrow="ALWAYS"
+                                                  style="-fx-background-color: #2D3748; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                                    </children>
+                                </VBox>
+
+                                <!-- Search Box -->
+                                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Search (Name, University, Subject, Skills, CGPA):" style="-fx-text-fill: #94A3B8; -fx-font-size: 12;"/>
+                                        <TextField fx:id="searchField" promptText="Type anything to search..."
+                                                   prefHeight="40" HBox.hgrow="ALWAYS"
+                                                   style="-fx-background-color: #2D3748; -fx-text-fill: white; -fx-prompt-text-fill: #64748B; -fx-background-radius: 5; -fx-padding: 0 10;"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+
+                        <!-- Selected Internship Label -->
+                        <Label fx:id="selectedInternshipLabel"
+                               text="Showing: All Internships"
+                               style="-fx-text-fill: #60A5FA; -fx-font-size: 13; -fx-font-weight: bold;"/>
+                    </children>
+                </VBox>
+
+                <!-- Table -->
+                <TableView fx:id="table" VBox.vgrow="ALWAYS" prefHeight="400"
+                           style="-fx-background-color: #1E293B;">
+                    <columns>
+                        <TableColumn fx:id="nameCol" prefWidth="150" text="Name" />
+                        <TableColumn fx:id="universityCol" prefWidth="150" text="University" />
+                        <TableColumn fx:id="subjectCol" prefWidth="120" text="Subject" />
+                        <TableColumn fx:id="cgpaCol" prefWidth="70" text="CGPA" />
+                        <TableColumn fx:id="skillsCol" prefWidth="200" text="Skills" />
+                        <TableColumn fx:id="statusCol" prefWidth="100" text="Status" />
+                        <TableColumn fx:id="actionCol" prefWidth="250" text="Actions" />
+                    </columns>
+                </TableView>
+
+                <!-- Status Guide -->
+                <HBox spacing="20" alignment="CENTER">
+                    <children>
+                        <Label text="🟡 SHORTLISTED - Under Review" style="-fx-text-fill: #F59E0B;"/>
+                        <Label text="✅ ACCEPTED - Selected" style="-fx-text-fill: #10B981;"/>
+                        <Label text="❌ REJECTED - Not Selected" style="-fx-text-fill: #EF4444;"/>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

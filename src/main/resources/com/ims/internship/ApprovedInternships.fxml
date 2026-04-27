@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ims.internship.ApprovedInternshipsController"
+            style="-fx-background-color: #0F172A;">
+
+    <!-- Top Bar -->
+    <top>
+        <VBox spacing="15" style="-fx-background-color: #1E293B; -fx-padding: 20;">
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="📋 Available Internships"
+                       style="-fx-font-size: 28; -fx-font-weight: 800; -fx-text-fill: white;"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="← Back to Dashboard"
+                        onAction="#handleBack"
+                        style="-fx-background-color: transparent; -fx-text-fill: #60A5FA; -fx-font-size: 14; -fx-font-weight: 600;"/>
+            </HBox>
+
+            <!-- Search and Filter Section -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <!-- Search Box -->
+                <TextField fx:id="searchField"
+                           promptText="Search by title or description..."
+                           HBox.hgrow="ALWAYS"
+                           style="-fx-background-color: #334155; -fx-text-fill: white; -fx-prompt-text-fill: #94A3B8; -fx-background-radius: 8; -fx-padding: 10 15; -fx-font-size: 14;"/>
+
+                <!-- Location Filter -->
+                <ComboBox fx:id="filterLocationBox"
+                          prefWidth="150"
+                          promptText="Location"
+                          style="-fx-background-color: #334155; -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 5;"/>
+
+                <!-- Duration Filter -->
+                <ComboBox fx:id="filterDurationBox"
+                          prefWidth="150"
+                          promptText="Duration"
+                          style="-fx-background-color: #334155; -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 5;"/>
+
+                <!-- Search Button -->
+                <Button text="🔍 Search"
+                        onAction="#handleSearch"
+                        prefWidth="100"
+                        prefHeight="40"
+                        style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: 600; -fx-background-radius: 8;"/>
+
+                <!-- Reset Button -->
+                <Button text="Reset"
+                        onAction="#handleReset"
+                        prefWidth="100"
+                        prefHeight="40"
+                        style="-fx-background-color: #475569; -fx-text-fill: white; -fx-font-weight: 600; -fx-background-radius: 8;"/>
+            </HBox>
+
+            <!-- Result Count -->
+            <HBox alignment="CENTER_LEFT">
+                <Label fx:id="resultCountLabel"
+                       text="Loading internships..."
+                       style="-fx-text-fill: #94A3B8; -fx-font-size: 13;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Center Content -->
+    <center>
+        <StackPane>
+            <ScrollPane fitToWidth="true"
+                        style="-fx-background: #0F172A; -fx-border-color: transparent;">
+
+                <VBox spacing="20">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <!-- Cards Grid -->
+                    <GridPane fx:id="cardsGrid"
+                              hgap="20"
+                              vgap="20"
+                              alignment="TOP_CENTER">
+                        <padding>
+                            <Insets bottom="20"/>
+                        </padding>
+                    </GridPane>
+                </VBox>
+            </ScrollPane>
+
+            <!-- Loading Indicator -->
+            <ProgressIndicator fx:id="loadingIndicator"
+                               style="-fx-progress-color: #2563EB;"
+                               visible="false"/>
+        </StackPane>
+    </center>
+</BorderPane>
